@@ -525,12 +525,74 @@ export function buildIcsDownload(workout) {
   a.click();
 }
 
-export function speakCoach(text, enabled) {
-  if (!enabled || !('speechSynthesis' in window)) return;
+function playToneSequence(notes) {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    let t = ctx.currentTime;
+    notes.forEach(([freq, dur, gainVal]) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, t);
+      gain.gain.setValueAtTime(gainVal, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + dur);
+      t += dur + 0.04;
+    });
+  } catch (_) {}
+}
+
+export function playCueChime() {
+  playToneSequence([[880, 0.14, 0.55], [1175, 0.22, 0.65]]);
+}
+
+export function playFinishFanfare() {
+  playToneSequence([[587, 0.16, 0.6], [880, 0.16, 0.65], [1175, 0.35, 0.75]]);
+}
+
+export function speakCoach(text, enabled, isFinish = false) {
+  if (!enabled) return;
+  if (isFinish) playFinishFanfare();
+  else playCueChime();
+  if (!('speechSynthesis' in window)) return;
   try {
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    u.rate = 0.96;
-    window.speechSynthesis.speak(u);
+    u.volume = 1.0;
+    u.rate = 0.92;
+    u.pitch = 1.02;
+    const voices = window.speechSynthesis.getVoices?.() || [];
+    const preferred = voices.find((v) => /en[-_]US/i.test(v.lang) && /google/i.test(v.name))
+      || voices.find((v) => /^en/i.test(v.lang));
+    if (preferred) u.voice = preferred;
+    setTimeout(() => {
+      try { window.speechSynthesis.speak(u); } catch (_) {}
+    }, isFinish ? 550 : 320);
   } catch (_) {}
+}
+
+export function parseTimeToSeconds(raw) {
+  if (!raw) return 0;
+  const clean = String(raw).trim().replace(/"/g, '');
+  if (!clean) return 0;
+  if (/^\d+(\.\d+)?$/.test(clean)) return Math.round(parseFloat(clean));
+  const parts = clean.split(':').map((p) => parseFloat(p));
+  if (parts.some((n) => Number.isNaN(n))) return 0;
+  if (parts.length === 2) return Math.round(parts[0] * 60 + parts[1]);
+  if (parts.length === 3) return Math.round(parts[0] * 3600 + parts[1] * 60 + parts[2]);
+  return 0;
+}
+
+export function classifyHrZone(hr) {
+  if (!hr || hr < 50) return null;
+  if (hr < 120) return { label: 'Z1 Easy', cls: 'sky' };
+  if (hr < 138) return { label: 'Z2 Aerobic ✓', cls: 'teal' };
+  if (hr < 154) return { label: 'Z3 Tempo', cls: 'amber' };
+  if (hr < 168) return { label: 'Z4 Hard', cls: 'coral' };
+  return { label: 'Z5 Peak', cls: 'coral' };
 }

@@ -3,10 +3,12 @@ import {
   analyzeWorkout,
   buildAnalytics,
   buildIcsDownload,
+  classifyHrZone,
   defaultProfile,
   evaluateAdaptivePace,
   extendWorkout,
   generateTwelveWeekPlan,
+  parseTimeToSeconds,
   recommendNextWorkout,
   speakCoach
 } from './coach.js';
@@ -39,6 +41,7 @@ let activeWorkout = null;
 let liveCue = null;
 let lastBlockIdx = -1;
 let lastMilestone = 0;
+let workoutCompletedAnnounced = false;
 let activeModal = null; // { type, payload }
 
 function saveState() {
@@ -72,6 +75,19 @@ function evaluateLiveCue() {
   if (!telemetry.isRowing || telemetry.elapsedSeconds < 4) return;
   const workout = activeWorkout || recommendNextWorkout(state.workouts, state.plan, state.profile).workout;
   const blocks = workout?.blocks || [];
+  const totalSec = blocks.reduce((s, b) => s + b.durationSeconds, 0);
+
+  if (totalSec >= 60 && !workoutCompletedAnnounced && telemetry.elapsedSeconds >= totalSec) {
+    workoutCompletedAnnounced = true;
+    liveCue = {
+      headline: 'WORKOUT COMPLETE!',
+      detail: 'Target time reached! Tap Finish & Save Row below, or tap +5 min if you want to keep going.',
+      tone: 'amber'
+    };
+    speakCoach('Workout complete! Great job. Tap Finish and Save, or add five minutes if you want to keep rowing.', state.profile.voiceCoachEnabled, true);
+    return;
+  }
+
   let acc = 0, idx = 0;
   for (let i = 0; i < blocks.length; i++) {
     acc += blocks[i].durationSeconds;
@@ -93,7 +109,7 @@ function evaluateLiveCue() {
   }
 }
 
-function renderProfileBars(blocks) {
+function renderProfileBars(blocks, elapsedSec = null) {
   if (!blocks || !blocks.length) return '';
   const total = Math.max(1, blocks.reduce((s, b) => s + b.durationSeconds, 0));
   const bars = blocks.map((b) => {
@@ -105,8 +121,11 @@ function renderProfileBars(blocks) {
     else if (b.targetSpmMax >= 23 || nm.includes('rep')) { h = 92; col = 'var(--amber)'; }
     return `<div class="profile-bar" style="width:${pct}%;height:${h}%;background:${col}"></div>`;
   }).join('');
+  const playhead = elapsedSec !== null
+    ? `<div class="playhead" style="left:${Math.min(98.5, Math.max(1, (elapsedSec / total) * 100))}%"></div>`
+    : '';
   return `
-    <div class="profile-bars">${bars}</div>
+    <div class="profile-bars">${bars}${playhead}</div>
     <div class="row-between muted" style="font-size:10px;margin-top:4px">
       <span>0m</span><span>Blue: Warm/Cool • Teal: Zone 2 • Amber: Intervals</span><span>${Math.round(total / 60)}m</span>
     </div>`;
@@ -184,6 +203,47 @@ function renderLiveTab() {
   const isActive = telemetry.state === 'CONNECTED' || telemetry.state === 'SIMULATING';
   const liveCalHr = RowingMath.caloriesPerHour(telemetry.watts);
   const w = activeWorkout || recommendNextWorkout(state.workouts, state.plan, state.profile).workout;
+  const blocks = w?.blocks || [];
+  const totalSec = Math.max(60, blocks.reduce((s, b) => s + b.durationSeconds, 0));
+  const remainingTotal = Math.max(0, Math.round(totalSec - telemetry.elapsedSeconds));
+
+  let acc = 0, curBlock = blocks[0];
+  let blockRemaining = 0;
+  for (const b of blocks) {
+    acc += b.durationSeconds;
+    if (telemetry.elapsedSeconds < acc) {
+      curBlock = b;
+      blockRemaining = Math.max(0, Math.round(acc - telemetry.elapsedSeconds));
+      break;
+    }
+    curBlock = b;
+  }
+
+  // Live target range badges (SPM, HR Zone, Pace)
+  const spm = telemetry.strokeRateSpm;
+  const spmBadge = !curBlock || spm < 10
+    ? { text: curBlock ? `Target ${curBlock.targetSpmMin}–${curBlock.targetSpmMax}` : '--', cls: 'muted' }
+    : spm < curBlock.targetSpmMin
+      ? { text: `↑ Pick up (${curBlock.targetSpmMin}–${curBlock.targetSpmMax})`, cls: 'sky' }
+      : spm > curBlock.targetSpmMax
+        ? { text: `↓ Ease rate (${curBlock.targetSpmMin}–${curBlock.targetSpmMax})`, cls: 'coral' }
+        : { text: `In Zone ✓ (${curBlock.targetSpmMin}–${curBlock.targetSpmMax})`, cls: 'teal' };
+
+  const hrZone = classifyHrZone(telemetry.heartRateBpm);
+  const hrBadge = hrZone
+    ? `<div class="zone-pill ${hrZone.cls}">${hrZone.label}</div>`
+    : `<div class="zone-pill muted">Target Z2: 120–138</div>`;
+
+  const adaptive = evaluateAdaptivePace(state.workouts);
+  const refPace = adaptive.referencePaceSec500;
+  let paceBadge = '<div class="zone-pill sky">Conversational Zone 2 (Benchmark)</div>';
+  if (refPace && telemetry.currentPaceSec500 > 60) {
+    const targetPace = w?.workoutType === 'INTERVALS' ? refPace - 4 : refPace;
+    const diff = telemetry.currentPaceSec500 - targetPace;
+    if (Math.abs(diff) <= 3.5) paceBadge = `<div class="zone-pill teal">On Target ✓ (~${RowingMath.formatPace(targetPace)})</div>`;
+    else if (diff < -3.5) paceBadge = `<div class="zone-pill amber">Faster than target (~${RowingMath.formatPace(targetPace)})</div>`;
+    else paceBadge = `<div class="zone-pill sky">Slightly easier (~${RowingMath.formatPace(targetPace)})</div>`;
+  }
 
   return `
     <div class="stack">
@@ -204,6 +264,24 @@ function renderLiveTab() {
         </div>
       ` : ''}
 
+      ${blocks.length ? `
+        <div class="card stack-sm">
+          <div class="row-between">
+            <span class="kicker ${workoutCompletedAnnounced ? 'amber' : 'teal'}">
+              ${workoutCompletedAnnounced ? '★ RUN COMPLETE' : `${escapeHtml(curBlock?.name || 'ACTIVE')} • ${RowingMath.formatDuration(blockRemaining)} left`}
+            </span>
+            <span class="muted">Total left: ${RowingMath.formatDuration(remainingTotal)}</span>
+          </div>
+          ${renderProfileBars(blocks, telemetry.elapsedSeconds)}
+          ${isActive ? `
+            <div class="row-between" style="margin-top:4px">
+              <span class="muted">Feeling strong? Extend live:</span>
+              <button class="btn outline sm" id="btn-extend-live-5" type="button">+5 min</button>
+            </div>
+          ` : ''}
+        </div>
+      ` : ''}
+
       ${liveCue ? `
         <div class="card stack-sm">
           <span class="kicker ${liveCue.tone}">LIVE COACH • ${escapeHtml(liveCue.headline)}</span>
@@ -215,20 +293,29 @@ function renderLiveTab() {
         <div class="kicker muted">CURRENT PACE / 500M</div>
         <div class="big-pace">${RowingMath.formatPace(telemetry.currentPaceSec500)}</div>
         <div class="muted">Avg ${RowingMath.formatPace(telemetry.avgPaceSec500)} • ${telemetry.watts} W</div>
+        ${paceBadge}
       </div>
 
       <div class="grid-2">
         <div class="metric-box"><div class="kicker muted">TIME</div><div class="val">${RowingMath.formatDuration(telemetry.elapsedSeconds)}</div></div>
         <div class="metric-box"><div class="kicker muted">DISTANCE</div><div class="val sky">${Math.round(telemetry.distanceMeters)} m</div></div>
-        <div class="metric-box"><div class="kicker muted">STROKE RATE</div><div class="val amber">${telemetry.strokeRateSpm} spm</div></div>
-        <div class="metric-box"><div class="kicker muted">HEART RATE</div><div class="val coral">${telemetry.heartRateBpm ? `${telemetry.heartRateBpm} bpm` : '-- bpm'}</div></div>
+        <div class="metric-box">
+          <div class="kicker muted">STROKE RATE</div>
+          <div class="val amber">${telemetry.strokeRateSpm} spm</div>
+          <div class="zone-pill ${spmBadge.cls}">${spmBadge.text}</div>
+        </div>
+        <div class="metric-box">
+          <div class="kicker muted">HEART RATE</div>
+          <div class="val coral">${telemetry.heartRateBpm ? `${telemetry.heartRateBpm} bpm` : '-- bpm'}</div>
+          ${hrBadge}
+        </div>
         <div class="metric-box"><div class="kicker muted">CALORIES</div><div class="val amber">${telemetry.calories} kcal</div></div>
         <div class="metric-box"><div class="kicker muted">CAL / HR</div><div class="val teal">${liveCalHr > 0 ? `${liveCalHr} /hr` : '-- /hr'}</div></div>
       </div>
 
       ${isActive ? `
         <div class="row">
-          <button class="btn full" id="btn-finish-live" type="button">✓ Finish & Analyze</button>
+          <button class="btn full" id="btn-finish-live" type="button">✓ Finish & Save Row</button>
           <button class="btn danger" id="btn-stop-live" type="button">Stop</button>
         </div>
       ` : ''}
@@ -352,9 +439,12 @@ function renderSettingsTab() {
 
       <div class="card stack">
         <span class="kicker teal">GOOGLE DRIVE BACKUP (LOCAL-FIRST)</span>
-        <div class="muted">
-          Export <code>ergcoach_backup.json</code> directly to your Google Drive app (via Android Share/Save), or restore any backup file.
-          ${p.lastBackupIso ? `<br/>Last backup: ${new Date(p.lastBackupIso).toLocaleString()}` : ''}
+        <div class="subcard muted" style="font-size:12px">
+          <b>How to save to Google Drive:</b><br/>
+          1. Tap <b>Save to Drive</b> below.<br/>
+          2. In Android's Share sheet, tap <b>Drive (Save to Drive)</b> → pick a folder (e.g. <code>My Drive/ErgCoach</code>) → tap <b>Save</b>.<br/>
+          3. To restore on any phone: tap <b>Restore Backup</b> → ☰ → <b>Drive</b> → pick <code>ergcoach_backup.json</code>.
+          ${p.lastBackupIso ? `<br/><br/><span class="teal">Last backup: ${new Date(p.lastBackupIso).toLocaleString()}</span>` : ''}
         </div>
         <div class="grid-2">
           <button class="btn" id="btn-export-backup" type="button">Save to Drive</button>
@@ -658,6 +748,33 @@ function renderModal() {
     };
   }
 
+  if (activeModal.type === 'confirmStop') {
+    root.innerHTML = `
+      <div class="modal-backdrop" id="modal-bg">
+        <div class="modal stack">
+          <div class="title-md amber">Save Your Row?</div>
+          <div class="muted">You have logged <b>${Math.round(telemetry.distanceMeters)}m</b> (${RowingMath.formatDuration(telemetry.elapsedSeconds)}). Do you want to save this session or discard it?</div>
+          <div class="row">
+            <button class="btn danger" id="m-discard" type="button" style="flex:1">Discard</button>
+            <button class="btn" id="m-save-instead" type="button" style="flex:1">✓ Save Row</button>
+          </div>
+          <button class="btn outline full sm" id="m-close" type="button">Keep Rowing</button>
+        </div>
+      </div>`;
+    document.getElementById('m-close').onclick = closeModal;
+    document.getElementById('m-discard').onclick = () => {
+      pm5.stop();
+      liveCue = null;
+      workoutCompletedAnnounced = false;
+      closeModal();
+      render();
+    };
+    document.getElementById('m-save-instead').onclick = () => {
+      activeModal = { type: 'finish' };
+      renderModal();
+    };
+  }
+
   if (activeModal.type === 'confirmClear') {
     root.innerHTML = `
       <div class="modal-backdrop" id="modal-bg">
@@ -695,6 +812,7 @@ function startLiveWorkout(workout) {
   activeWorkout = workout;
   lastBlockIdx = -1;
   lastMilestone = 0;
+  workoutCompletedAnnounced = false;
   liveCue = { headline: workout.title, detail: workout.subtitle, tone: 'teal' };
   currentTab = 'live';
   render();
@@ -813,9 +931,26 @@ function bindEvents() {
   if (currentTab === 'live') {
     document.getElementById('btn-connect-pm5')?.addEventListener('click', () => pm5.connectPm5());
     document.getElementById('btn-demo-pm5')?.addEventListener('click', () => pm5.startSimulator());
-    document.getElementById('btn-stop-live')?.addEventListener('click', () => { pm5.stop(); liveCue = null; render(); });
+    document.getElementById('btn-stop-live')?.addEventListener('click', () => {
+      if (telemetry.elapsedSeconds >= 15 || telemetry.distanceMeters >= 50) {
+        activeModal = { type: 'confirmStop' };
+        renderModal();
+      } else {
+        pm5.stop();
+        liveCue = null;
+        workoutCompletedAnnounced = false;
+        render();
+      }
+    });
     document.getElementById('btn-finish-live')?.addEventListener('click', () => { activeModal = { type: 'finish' }; renderModal(); });
     document.getElementById('btn-live-drag')?.addEventListener('click', () => { activeModal = { type: 'setup' }; renderModal(); });
+    document.getElementById('btn-extend-live-5')?.addEventListener('click', () => {
+      const base = activeWorkout || recommendNextWorkout(state.workouts, state.plan, state.profile).workout;
+      activeWorkout = extendWorkout(base, 5);
+      workoutCompletedAnnounced = false;
+      showToast('Added +5 minutes to your active row!');
+      render();
+    });
   }
 
   if (currentTab === 'plan') {
@@ -943,36 +1078,48 @@ document.getElementById('csv-file-input').addEventListener('change', async (e) =
   try {
     const lines = (await file.text()).split(/\r?\n/).filter((l) => l.trim());
     if (lines.length < 2) { showToast('CSV file is empty.'); return; }
-    const header = lines[0].toLowerCase().split(',');
+    const header = lines[0].toLowerCase().split(',').map((h) => h.replace(/"/g, '').trim());
     const distIdx = header.findIndex((h) => h.includes('distance'));
-    const timeIdx = header.findIndex((h) => h.includes('time'));
+    const timeIdx = header.findIndex((h) => h.includes('work time') || h === 'time' || h.includes('time'));
     const spmIdx = header.findIndex((h) => h.includes('stroke') || h.includes('spm'));
     const hrIdx = header.findIndex((h) => h.includes('heart') || h.includes('hr'));
+    const calIdx = header.findIndex((h) => h.includes('cal'));
     let added = 0;
+    const neededBaseline = !evaluateAdaptivePace(state.workouts).referencePaceSec500;
     for (const line of lines.slice(1)) {
-      const cols = line.split(',');
-      const dist = parseInt(cols[distIdx], 10) || 0;
+      const cols = line.split(',').map((c) => c.replace(/"/g, '').trim());
+      const dist = Math.round(parseFloat(cols[distIdx])) || 0;
       if (dist <= 0) continue;
-      const durSec = parseInt(cols[timeIdx], 10) || 1200;
+      const durSec = parseTimeToSeconds(cols[timeIdx]) || 1080;
       const pace = (durSec / dist) * 500;
       const watts = RowingMath.paceToWatts(pace);
-      state.workouts.push({
+      const cals = parseInt(cols[calIdx], 10) || RowingMath.estimateCalories(watts, durSec);
+      const isBm = neededBaseline && added === 0;
+      const entry = {
         id: `csv_${Date.now()}_${added}`,
         timestamp: Date.now() - added * 86400000,
         source: 'CSV_IMPORT',
-        title: 'ErgData CSV Import',
-        workoutType: 'STEADY_STATE',
+        title: isBm ? 'W1 • 12-Min Baseline Benchmark (USB)' : 'Concept2 CSV Import',
+        workoutType: isBm ? 'BENCHMARK' : 'STEADY_STATE',
         durationSeconds: durSec,
         distanceMeters: dist,
         avgPaceSec500: pace,
         avgWatts: watts,
-        avgStrokeRate: parseInt(cols[spmIdx], 10) || 20,
+        avgStrokeRate: Math.round(parseFloat(cols[spmIdx])) || 20,
         avgHeartRate: parseInt(cols[hrIdx], 10) || null,
-        calories: RowingMath.estimateCalories(watts, durSec),
+        calories: cals,
         rpe: 6,
         weightKgAtTime: state.profile.currentWeightKg,
         splits: []
-      });
+      };
+      const an = analyzeWorkout(entry, state.workouts, state.profile);
+      entry.microWins = an.microWins;
+      entry.coachSummary = an.coachSummary;
+      state.workouts.unshift(entry);
+      if (isBm) {
+        state.plan = generateTwelveWeekPlan(state.profile, pace);
+        if (state.plan[0]) state.plan[0].completedWorkoutId = entry.id;
+      }
       added++;
     }
     saveState();
