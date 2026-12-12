@@ -1,0 +1,1997 @@
+{
+  "schemaVersion": 1,
+  "exportedAt": "2026-12-12T15:31:50.589Z",
+  "profile": {
+    "name": "Rower",
+    "heightCm": 178,
+    "startingWeightKg": 96,
+    "currentWeightKg": 96,
+    "targetWorkoutsPerWeek": 3,
+    "preferredDurationMinutes": 20,
+    "preferredDaysCsv": "MON,WED,SAT",
+    "voiceCoachEnabled": true,
+    "lastBackupIso": "2026-12-12T15:31:50.589Z"
+  },
+  "workouts": [
+    {
+      "id": "row_pm5_usb_20261212",
+      "timestamp": 1797088478000,
+      "source": "PM5_USB",
+      "title": "W1 • 12-Min Baseline Benchmark (PM5 USB)",
+      "workoutType": "BENCHMARK",
+      "durationSeconds": 1284,
+      "distanceMeters": 4013,
+      "avgPaceSec500": 159.98006478943432,
+      "bestPaceSec500": 148.22134387351778,
+      "avgWatts": 85,
+      "avgStrokeRate": 20,
+      "avgHeartRate": 147,
+      "maxHeartRate": 158,
+      "calories": 212,
+      "dragFactor": 121,
+      "rpe": 7,
+      "weightKgAtTime": 96,
+      "note": "First real Concept2 PM5 benchmark row imported from USB LogDataStorage.bin",
+      "splits": [
+        {
+          "index": 1,
+          "elapsedSeconds": 300,
+          "distanceMeters": 1012,
+          "paceSec500": 148.22134387351778,
+          "watts": 107,
+          "strokeRate": 22,
+          "heartRate": 141
+        },
+        {
+          "index": 2,
+          "elapsedSeconds": 600,
+          "distanceMeters": 2020,
+          "paceSec500": 148.8095238095238,
+          "watts": 106,
+          "strokeRate": 22,
+          "heartRate": 154
+        },
+        {
+          "index": 3,
+          "elapsedSeconds": 900,
+          "distanceMeters": 2983,
+          "paceSec500": 155.7632398753894,
+          "watts": 93,
+          "strokeRate": 22,
+          "heartRate": 157
+        },
+        {
+          "index": 4,
+          "elapsedSeconds": 1200,
+          "distanceMeters": 3793,
+          "paceSec500": 185.18518518518516,
+          "watts": 55,
+          "strokeRate": 19,
+          "heartRate": 138
+        },
+        {
+          "index": 5,
+          "elapsedSeconds": 1284,
+          "distanceMeters": 4013,
+          "paceSec500": 190.04524886877826,
+          "watts": 51,
+          "strokeRate": 17,
+          "heartRate": 139
+        }
+      ],
+      "microWins": [
+        {
+          "badge": "BENCHMARK SET",
+          "title": "First real row banked — 4,013m & 212 kcal!",
+          "detail": "You rowed 21:24 straight on Day 1 and established a complete baseline across pace, watts, stroke rate, and heart rate."
+        },
+        {
+          "badge": "DRAG SWEET SPOT",
+          "title": "Perfect 121 Drag Factor calibration",
+          "detail": "Locked right in the middle of the 115–125 target range — smooth, back-friendly flywheel resistance."
+        },
+        {
+          "badge": "CADENCE CONTROL",
+          "title": "Metronomic 22 spm for 15 straight minutes",
+          "detail": "Splits 1, 2, and 3 held 22 spm with 110, 109, and 109 strokes respectively — textbook stroke-rate consistency."
+        },
+        {
+          "badge": "SMART COOL-DOWN",
+          "title": "Heart rate dropped 19 bpm in Split 4 (157 → 138 bpm)",
+          "detail": "Easing cadence to 19 → 17 spm brought your heart rate cleanly back into Zone 2 — great cardiovascular recovery."
+        }
+      ],
+      "coachSummary": "Solid session, Rower. You logged 4013m (21:24) and 212 kcal at 2:40.0/500m. Cumulative total: 4.013m."
+    }
+  ],
+  "weights": [
+    {
+      "id": "w_init",
+      "timestamp": 1797088478000,
+      "weightKg": 96,
+      "note": "Benchmark Day 1"
+    }
+  ],
+  "plan": [
+    {
+      "id": "plan_1",
+      "weekNumber": 1,
+      "dateStr": "2026-12-11",
+      "title": "W1 • 12-Min Baseline Benchmark",
+      "subtitle": "18 min • Conversational Zone 2 calibration",
+      "workoutType": "BENCHMARK",
+      "targetDurationMinutes": 18,
+      "targetSpmMin": 20,
+      "targetSpmMax": 22,
+      "completedWorkoutId": "row_pm5_usb_20261212",
+      "blocks": [
+        {
+          "name": "Warm-Up & Drag Check",
+          "durationSeconds": 180,
+          "targetSpmMin": 18,
+          "targetSpmMax": 20,
+          "effortHint": "Easy (RPE 4)",
+          "coachCue": "Verify 115–125 Drag Factor (damper ~4–5)."
+        },
+        {
+          "name": "12-Min Baseline",
+          "durationSeconds": 720,
+          "targetSpmMin": 20,
+          "targetSpmMax": 22,
+          "effortHint": "Zone 2 (RPE 5–6)",
+          "coachCue": "Steady, conversational pace — no sprinting."
+        },
+        {
+          "name": "Cool-Down",
+          "durationSeconds": 180,
+          "targetSpmMin": 16,
+          "targetSpmMax": 18,
+          "effortHint": "Light (RPE 3)",
+          "coachCue": "Gradual paddle to lower heart rate."
+        }
+      ]
+    },
+    {
+      "id": "plan_2",
+      "weekNumber": 1,
+      "dateStr": "2026-12-13",
+      "title": "W1 • 2 × 8m Zone 2",
+      "subtitle": "2 × 8 min steady / 2 min posture reset",
+      "workoutType": "TECHNIQUE",
+      "targetDurationMinutes": 24,
+      "targetSpmMin": 19,
+      "targetSpmMax": 21,
+      "completedWorkoutId": null,
+      "blocks": [
+        {
+          "name": "Warm-Up",
+          "durationSeconds": 180,
+          "targetSpmMin": 18,
+          "targetSpmMax": 20,
+          "effortHint": "Light",
+          "coachCue": "Smooth catch."
+        },
+        {
+          "name": "Steady 8m #1",
+          "durationSeconds": 480,
+          "targetSpmMin": 19,
+          "targetSpmMax": 21,
+          "effortHint": "~2:40.0/500m",
+          "coachCue": "Relaxed shoulders, strong legs."
+        },
+        {
+          "name": "Reset 2m",
+          "durationSeconds": 120,
+          "targetSpmMin": 0,
+          "targetSpmMax": 16,
+          "effortHint": "Rest",
+          "coachCue": "Stretch & hydrate."
+        },
+        {
+          "name": "Steady 8m #2",
+          "durationSeconds": 480,
+          "targetSpmMin": 19,
+          "targetSpmMax": 21,
+          "effortHint": "~2:40.0/500m",
+          "coachCue": "Match Block 1 rhythm."
+        },
+        {
+          "name": "Cool-Down",
+          "durationSeconds": 180,
+          "targetSpmMin": 16,
+          "targetSpmMax": 18,
+          "effortHint": "Easy",
+          "coachCue": "Lower HR."
+        }
+      ]
+    },
+    {
+      "id": "plan_3",
+      "weekNumber": 1,
+      "dateStr": "2026-12-16",
+      "title": "W1 • 18m Steady Zone 2",
+      "subtitle": "18 min continuous aerobic base (~2:40.0/500m)",
+      "workoutType": "STEADY_STATE",
+      "targetDurationMinutes": 24,
+      "targetSpmMin": 20,
+      "targetSpmMax": 22,
+      "completedWorkoutId": null,
+      "blocks": [
+        {
+          "name": "Warm-Up",
+          "durationSeconds": 180,
+          "targetSpmMin": 18,
+          "targetSpmMax": 20,
+          "effortHint": "Light",
+          "coachCue": "Find smooth catch."
+        },
+        {
+          "name": "18m Zone 2",
+          "durationSeconds": 1080,
+          "targetSpmMin": 20,
+          "targetSpmMax": 22,
+          "effortHint": "~2:40.0/500m",
+          "coachCue": "Even conversational pace."
+        },
+        {
+          "name": "Cool-Down",
+          "durationSeconds": 180,
+          "targetSpmMin": 16,
+          "targetSpmMax": 18,
+          "effortHint": "Easy",
+          "coachCue": "Smooth finish."
+        }
+      ]
+    },
+    {
+      "id": "plan_4",
+      "weekNumber": 2,
+      "dateStr": "2026-12-18",
+      "title": "W2 • 20m Steady Zone 2",
+      "subtitle": "20 min continuous aerobic base (~2:40.0/500m)",
+      "workoutType": "STEADY_STATE",
+      "targetDurationMinutes": 26,
+      "targetSpmMin": 20,
+      "targetSpmMax": 22,
+      "completedWorkoutId": null,
+      "blocks": [
+        {
+          "name": "Warm-Up",
+          "durationSeconds": 180,
+          "targetSpmMin": 18,
+          "targetSpmMax": 20,
+          "effortHint": "Light",
+          "coachCue": "Loosen hips & shoulders."
+        },
+        {
+          "name": "20m Zone 2",
+          "durationSeconds": 1200,
+          "targetSpmMin": 20,
+          "targetSpmMax": 22,
+          "effortHint": "~2:40.0/500m",
+          "coachCue": "Hold steady conversational pace."
+        },
+        {
+          "name": "Cool-Down",
+          "durationSeconds": 180,
+          "targetSpmMin": 16,
+          "targetSpmMax": 18,
+          "effortHint": "Easy",
+          "coachCue": "Bring HR down."
+        }
+      ]
+    },
+    {
+      "id": "plan_5",
+      "weekNumber": 2,
+      "dateStr": "2026-12-20",
+      "title": "W2 • 2 × 10m Cadence",
+      "subtitle": "2 × 10 min Zone 2 (20 / 22 spm) / 2m rest",
+      "workoutType": "TECHNIQUE",
+      "targetDurationMinutes": 28,
+      "targetSpmMin": 20,
+      "targetSpmMax": 22,
+      "completedWorkoutId": null,
+      "blocks": [
+        {
+          "name": "Warm-Up",
+          "durationSeconds": 180,
+          "targetSpmMin": 18,
+          "targetSpmMax": 20,
+          "effortHint": "Light",
+          "coachCue": "Find rhythm."
+        },
+        {
+          "name": "10m @ 20 spm",
+          "durationSeconds": 600,
+          "targetSpmMin": 19,
+          "targetSpmMax": 21,
+          "effortHint": "~2:40.0/500m",
+          "coachCue": "Patient slide, strong drive."
+        },
+        {
+          "name": "Reset 2m",
+          "durationSeconds": 120,
+          "targetSpmMin": 0,
+          "targetSpmMax": 16,
+          "effortHint": "Rest",
+          "coachCue": "Shake out forearms."
+        },
+        {
+          "name": "10m @ 22 spm",
+          "durationSeconds": 600,
+          "targetSpmMin": 21,
+          "targetSpmMax": 23,
+          "effortHint": "~2:40.0/500m",
+          "coachCue": "Livelier cadence, conversational."
+        },
+        {
+          "name": "Cool-Down",
+          "durationSeconds": 180,
+          "targetSpmMin": 16,
+          "targetSpmMax": 18,
+          "effortHint": "Easy",
+          "coachCue": "Smooth finish."
+        }
+      ]
+    },
+    {
+      "id": "plan_6",
+      "weekNumber": 2,
+      "dateStr": "2026-12-23",
+      "title": "W2 • 5,000m Steady",
+      "subtitle": "5,000m Zone 2 (~2:40.0/500m)",
+      "workoutType": "STEADY_STATE",
+      "targetDurationMinutes": 33,
+      "targetSpmMin": 20,
+      "targetSpmMax": 22,
+      "completedWorkoutId": null,
+      "blocks": [
+        {
+          "name": "Warm-Up",
+          "durationSeconds": 180,
+          "targetSpmMin": 18,
+          "targetSpmMax": 20,
+          "effortHint": "Light",
+          "coachCue": "Smooth posture."
+        },
+        {
+          "name": "5,000m Steady",
+          "durationSeconds": 1600,
+          "targetSpmMin": 20,
+          "targetSpmMax": 22,
+          "effortHint": "~2:40.0/500m",
+          "coachCue": "First 5k milestone — stay calm."
+        },
+        {
+          "name": "Cool-Down",
+          "durationSeconds": 180,
+          "targetSpmMin": 16,
+          "targetSpmMax": 18,
+          "effortHint": "Easy",
+          "coachCue": "Lower heart rate."
+        }
+      ]
+    },
+    {
+      "id": "plan_7",
+      "weekNumber": 3,
+      "dateStr": "2026-12-25",
+      "title": "W3 • 5.500m Steady",
+      "subtitle": "5.500m Zone 2 (~2:40.0/500m)",
+      "workoutType": "STEADY_STATE",
+      "targetDurationMinutes": 35,
+      "targetSpmMin": 20,
+      "targetSpmMax": 22,
+      "completedWorkoutId": null,
+      "blocks": [
+        {
+          "name": "Warm-Up",
+          "durationSeconds": 180,
+          "targetSpmMin": 18,
+          "targetSpmMax": 20,
+          "effortHint": "Light",
+          "coachCue": "Smooth posture."
+        },
+        {
+          "name": "5500m Steady",
+          "durationSeconds": 1760,
+          "targetSpmMin": 20,
+          "targetSpmMax": 22,
+          "effortHint": "~2:40.0/500m",
+          "coachCue": "Even Zone 2 pacing."
+        },
+        {
+          "name": "Cool-Down",
+          "durationSeconds": 180,
+          "targetSpmMin": 16,
+          "targetSpmMax": 18,
+          "effortHint": "Easy",
+          "coachCue": "Lower HR."
+        }
+      ]
+    },
+    {
+      "id": "plan_8",
+      "weekNumber": 3,
+      "dateStr": "2026-12-27",
+      "title": "W3 • 6 × 500m",
+      "subtitle": "6 × 500m / 2m rest",
+      "workoutType": "INTERVALS",
+      "targetDurationMinutes": 30,
+      "targetSpmMin": 22,
+      "targetSpmMax": 24,
+      "completedWorkoutId": null,
+      "blocks": [
+        {
+          "name": "Warm-Up",
+          "durationSeconds": 180,
+          "targetSpmMin": 18,
+          "targetSpmMax": 20,
+          "effortHint": "Light",
+          "coachCue": "Prepare legs."
+        },
+        {
+          "name": "Rep 1/6",
+          "durationSeconds": 140,
+          "targetSpmMin": 22,
+          "targetSpmMax": 24,
+          "effortHint": "~2:36.0/500m",
+          "coachCue": "Controlled split (~2:36.0/500m)."
+        },
+        {
+          "name": "Rest",
+          "durationSeconds": 120,
+          "targetSpmMin": 0,
+          "targetSpmMax": 16,
+          "effortHint": "Full rest",
+          "coachCue": "Let HR drop."
+        },
+        {
+          "name": "Rep 2/6",
+          "durationSeconds": 140,
+          "targetSpmMin": 22,
+          "targetSpmMax": 24,
+          "effortHint": "~2:36.0/500m",
+          "coachCue": "Controlled split (~2:36.0/500m)."
+        },
+        {
+          "name": "Rest",
+          "durationSeconds": 120,
+          "targetSpmMin": 0,
+          "targetSpmMax": 16,
+          "effortHint": "Full rest",
+          "coachCue": "Let HR drop."
+        },
+        {
+          "name": "Rep 3/6",
+          "durationSeconds": 140,
+          "targetSpmMin": 22,
+          "targetSpmMax": 24,
+          "effortHint": "~2:36.0/500m",
+          "coachCue": "Controlled split (~2:36.0/500m)."
+        },
+        {
+          "name": "Rest",
+          "durationSeconds": 120,
+          "targetSpmMin": 0,
+          "targetSpmMax": 16,
+          "effortHint": "Full rest",
+          "coachCue": "Let HR drop."
+        },
+        {
+          "name": "Rep 4/6",
+          "durationSeconds": 140,
+          "targetSpmMin": 22,
+          "targetSpmMax": 24,
+          "effortHint": "~2:36.0/500m",
+          "coachCue": "Controlled split (~2:36.0/500m)."
+        },
+        {
+          "name": "Rest",
+          "durationSeconds": 120,
+          "targetSpmMin": 0,
+          "targetSpmMax": 16,
+          "effortHint": "Full rest",
+          "coachCue": "Let HR drop."
+        },
+        {
+          "name": "Rep 5/6",
+          "durationSeconds": 140,
+          "targetSpmMin": 22,
+          "targetSpmMax": 24,
+          "effortHint": "~2:36.0/500m",
+          "coachCue": "Controlled split (~2:36.0/500m)."
+        },
+        {
+          "name": "Rest",
+          "durationSeconds": 120,
+          "targetSpmMin": 0,
+          "targetSpmMax": 16,
+          "effortHint": "Full rest",
+          "coachCue": "Let HR drop."
+        },
+        {
+          "name": "Rep 6/6",
+          "durationSeconds": 140,
+          "targetSpmMin": 22,
+          "targetSpmMax": 24,
+          "effortHint": "~2:36.0/500m",
+          "coachCue": "Controlled split (~2:36.0/500m)."
+        },
+        {
+          "name": "Cool-Down",
+          "durationSeconds": 180,
+          "targetSpmMin": 16,
+          "targetSpmMax": 18,
+          "effortHint": "Easy",
+          "coachCue": "Clear legs."
+        }
+      ]
+    },
+    {
+      "id": "plan_9",
+      "weekNumber": 3,
+      "dateStr": "2026-12-30",
+      "title": "W3 • 6.000m Steady",
+      "subtitle": "6.000m Zone 2 (~2:40.0/500m)",
+      "workoutType": "STEADY_STATE",
+      "targetDurationMinutes": 38,
+      "targetSpmMin": 20,
+      "targetSpmMax": 22,
+      "completedWorkoutId": null,
+      "blocks": [
+        {
+          "name": "Warm-Up",
+          "durationSeconds": 180,
+          "targetSpmMin": 18,
+          "targetSpmMax": 20,
+          "effortHint": "Light",
+          "coachCue": "Smooth posture."
+        },
+        {
+          "name": "6000m Steady",
+          "durationSeconds": 1920,
+          "targetSpmMin": 20,
+          "targetSpmMax": 22,
+          "effortHint": "~2:40.0/500m",
+          "coachCue": "Even Zone 2 pacing."
+        },
+        {
+          "name": "Cool-Down",
+          "durationSeconds": 180,
+          "targetSpmMin": 16,
+          "targetSpmMax": 18,
+          "effortHint": "Easy",
+          "coachCue": "Lower HR."
+        }
+      ]
+    },
+    {
+      "id": "plan_10",
+      "weekNumber": 4,
+      "dateStr": "2027-01-01",
+      "title": "W4 • 6.000m Steady",
+      "subtitle": "6.000m Zone 2 (~2:40.0/500m)",
+      "workoutType": "STEADY_STATE",
+      "targetDurationMinutes": 38,
+      "targetSpmMin": 20,
+      "targetSpmMax": 22,
+      "completedWorkoutId": null,
+      "blocks": [
+        {
+          "name": "Warm-Up",
+          "durationSeconds": 180,
+          "targetSpmMin": 18,
+          "targetSpmMax": 20,
+          "effortHint": "Light",
+          "coachCue": "Smooth posture."
+        },
+        {
+          "name": "6000m Steady",
+          "durationSeconds": 1920,
+          "targetSpmMin": 20,
+          "targetSpmMax": 22,
+          "effortHint": "~2:40.0/500m",
+          "coachCue": "Even Zone 2 pacing."
+        },
+        {
+          "name": "Cool-Down",
+          "durationSeconds": 180,
+          "targetSpmMin": 16,
+          "targetSpmMax": 18,
+          "effortHint": "Easy",
+          "coachCue": "Lower HR."
+        }
+      ]
+    },
+    {
+      "id": "plan_11",
+      "weekNumber": 4,
+      "dateStr": "2027-01-03",
+      "title": "W4 • 4 × 750m",
+      "subtitle": "4 × 750m / 2m rest",
+      "workoutType": "INTERVALS",
+      "targetDurationMinutes": 26,
+      "targetSpmMin": 22,
+      "targetSpmMax": 24,
+      "completedWorkoutId": null,
+      "blocks": [
+        {
+          "name": "Warm-Up",
+          "durationSeconds": 180,
+          "targetSpmMin": 18,
+          "targetSpmMax": 20,
+          "effortHint": "Light",
+          "coachCue": "Prepare legs."
+        },
+        {
+          "name": "Rep 1/4",
+          "durationSeconds": 210,
+          "targetSpmMin": 22,
+          "targetSpmMax": 24,
+          "effortHint": "~2:36.0/500m",
+          "coachCue": "Controlled split (~2:36.0/500m)."
+        },
+        {
+          "name": "Rest",
+          "durationSeconds": 120,
+          "targetSpmMin": 0,
+          "targetSpmMax": 16,
+          "effortHint": "Full rest",
+          "coachCue": "Let HR drop."
+        },
+        {
+          "name": "Rep 2/4",
+          "durationSeconds": 210,
+          "targetSpmMin": 22,
+          "targetSpmMax": 24,
+          "effortHint": "~2:36.0/500m",
+          "coachCue": "Controlled split (~2:36.0/500m)."
+        },
+        {
+          "name": "Rest",
+          "durationSeconds": 120,
+          "targetSpmMin": 0,
+          "targetSpmMax": 16,
+          "effortHint": "Full rest",
+          "coachCue": "Let HR drop."
+        },
+        {
+          "name": "Rep 3/4",
+          "durationSeconds": 210,
+          "targetSpmMin": 22,
+          "targetSpmMax": 24,
+          "effortHint": "~2:36.0/500m",
+          "coachCue": "Controlled split (~2:36.0/500m)."
+        },
+        {
+          "name": "Rest",
+          "durationSeconds": 120,
+          "targetSpmMin": 0,
+          "targetSpmMax": 16,
+          "effortHint": "Full rest",
+          "coachCue": "Let HR drop."
+        },
+        {
+          "name": "Rep 4/4",
+          "durationSeconds": 210,
+          "targetSpmMin": 22,
+          "targetSpmMax": 24,
+          "effortHint": "~2:36.0/500m",
+          "coachCue": "Controlled split (~2:36.0/500m)."
+        },
+        {
+          "name": "Cool-Down",
+          "durationSeconds": 180,
+          "targetSpmMin": 16,
+          "targetSpmMax": 18,
+          "effortHint": "Easy",
+          "coachCue": "Clear legs."
+        }
+      ]
+    },
+    {
+      "id": "plan_12",
+      "weekNumber": 4,
+      "dateStr": "2027-01-06",
+      "title": "W4 • Progress Check-In",
+      "subtitle": "18 min • 12-min Zone 2 Benchmark Re-Test",
+      "workoutType": "BENCHMARK",
+      "targetDurationMinutes": 18,
+      "targetSpmMin": 20,
+      "targetSpmMax": 22,
+      "completedWorkoutId": null,
+      "blocks": [
+        {
+          "name": "Warm-Up & Drag Check",
+          "durationSeconds": 180,
+          "targetSpmMin": 18,
+          "targetSpmMax": 20,
+          "effortHint": "Easy (RPE 4)",
+          "coachCue": "Verify 115–125 Drag Factor (damper ~4–5)."
+        },
+        {
+          "name": "12-Min Baseline",
+          "durationSeconds": 720,
+          "targetSpmMin": 20,
+          "targetSpmMax": 22,
+          "effortHint": "Zone 2 (RPE 5–6)",
+          "coachCue": "Steady, conversational pace — no sprinting."
+        },
+        {
+          "name": "Cool-Down",
+          "durationSeconds": 180,
+          "targetSpmMin": 16,
+          "targetSpmMax": 18,
+          "effortHint": "Light (RPE 3)",
+          "coachCue": "Gradual paddle to lower heart rate."
+        }
+      ]
+    },
+    {
+      "id": "plan_13",
+      "weekNumber": 5,
+      "dateStr": "2027-01-08",
+      "title": "W5 • 6.500m Steady",
+      "subtitle": "6.500m Zone 2 (~2:40.0/500m)",
+      "workoutType": "STEADY_STATE",
+      "targetDurationMinutes": 41,
+      "targetSpmMin": 20,
+      "targetSpmMax": 22,
+      "completedWorkoutId": null,
+      "blocks": [
+        {
+          "name": "Warm-Up",
+          "durationSeconds": 180,
+          "targetSpmMin": 18,
+          "targetSpmMax": 20,
+          "effortHint": "Light",
+          "coachCue": "Smooth posture."
+        },
+        {
+          "name": "6500m Steady",
+          "durationSeconds": 2080,
+          "targetSpmMin": 20,
+          "targetSpmMax": 22,
+          "effortHint": "~2:40.0/500m",
+          "coachCue": "Even Zone 2 pacing."
+        },
+        {
+          "name": "Cool-Down",
+          "durationSeconds": 180,
+          "targetSpmMin": 16,
+          "targetSpmMax": 18,
+          "effortHint": "Easy",
+          "coachCue": "Lower HR."
+        }
+      ]
+    },
+    {
+      "id": "plan_14",
+      "weekNumber": 5,
+      "dateStr": "2027-01-10",
+      "title": "W5 • 3 × 1,000m",
+      "subtitle": "3 × 1,000m / 3m rest",
+      "workoutType": "INTERVALS",
+      "targetDurationMinutes": 26,
+      "targetSpmMin": 22,
+      "targetSpmMax": 24,
+      "completedWorkoutId": null,
+      "blocks": [
+        {
+          "name": "Warm-Up",
+          "durationSeconds": 180,
+          "targetSpmMin": 18,
+          "targetSpmMax": 20,
+          "effortHint": "Light",
+          "coachCue": "Prepare legs."
+        },
+        {
+          "name": "Rep 1/3",
+          "durationSeconds": 280,
+          "targetSpmMin": 22,
+          "targetSpmMax": 24,
+          "effortHint": "~2:36.0/500m",
+          "coachCue": "Controlled split (~2:36.0/500m)."
+        },
+        {
+          "name": "Rest",
+          "durationSeconds": 180,
+          "targetSpmMin": 0,
+          "targetSpmMax": 16,
+          "effortHint": "Full rest",
+          "coachCue": "Let HR drop."
+        },
+        {
+          "name": "Rep 2/3",
+          "durationSeconds": 280,
+          "targetSpmMin": 22,
+          "targetSpmMax": 24,
+          "effortHint": "~2:36.0/500m",
+          "coachCue": "Controlled split (~2:36.0/500m)."
+        },
+        {
+          "name": "Rest",
+          "durationSeconds": 180,
+          "targetSpmMin": 0,
+          "targetSpmMax": 16,
+          "effortHint": "Full rest",
+          "coachCue": "Let HR drop."
+        },
+        {
+          "name": "Rep 3/3",
+          "durationSeconds": 280,
+          "targetSpmMin": 22,
+          "targetSpmMax": 24,
+          "effortHint": "~2:36.0/500m",
+          "coachCue": "Controlled split (~2:36.0/500m)."
+        },
+        {
+          "name": "Cool-Down",
+          "durationSeconds": 180,
+          "targetSpmMin": 16,
+          "targetSpmMax": 18,
+          "effortHint": "Easy",
+          "coachCue": "Clear legs."
+        }
+      ]
+    },
+    {
+      "id": "plan_15",
+      "weekNumber": 5,
+      "dateStr": "2027-01-13",
+      "title": "W5 • 7.000m Steady",
+      "subtitle": "7.000m Zone 2 (~2:40.0/500m)",
+      "workoutType": "STEADY_STATE",
+      "targetDurationMinutes": 43,
+      "targetSpmMin": 20,
+      "targetSpmMax": 22,
+      "completedWorkoutId": null,
+      "blocks": [
+        {
+          "name": "Warm-Up",
+          "durationSeconds": 180,
+          "targetSpmMin": 18,
+          "targetSpmMax": 20,
+          "effortHint": "Light",
+          "coachCue": "Smooth posture."
+        },
+        {
+          "name": "7000m Steady",
+          "durationSeconds": 2240,
+          "targetSpmMin": 20,
+          "targetSpmMax": 22,
+          "effortHint": "~2:40.0/500m",
+          "coachCue": "Even Zone 2 pacing."
+        },
+        {
+          "name": "Cool-Down",
+          "durationSeconds": 180,
+          "targetSpmMin": 16,
+          "targetSpmMax": 18,
+          "effortHint": "Easy",
+          "coachCue": "Lower HR."
+        }
+      ]
+    },
+    {
+      "id": "plan_16",
+      "weekNumber": 6,
+      "dateStr": "2027-01-15",
+      "title": "W6 • 7.000m Steady",
+      "subtitle": "7.000m Zone 2 (~2:40.0/500m)",
+      "workoutType": "STEADY_STATE",
+      "targetDurationMinutes": 43,
+      "targetSpmMin": 20,
+      "targetSpmMax": 22,
+      "completedWorkoutId": null,
+      "blocks": [
+        {
+          "name": "Warm-Up",
+          "durationSeconds": 180,
+          "targetSpmMin": 18,
+          "targetSpmMax": 20,
+          "effortHint": "Light",
+          "coachCue": "Smooth posture."
+        },
+        {
+          "name": "7000m Steady",
+          "durationSeconds": 2240,
+          "targetSpmMin": 20,
+          "targetSpmMax": 22,
+          "effortHint": "~2:40.0/500m",
+          "coachCue": "Even Zone 2 pacing."
+        },
+        {
+          "name": "Cool-Down",
+          "durationSeconds": 180,
+          "targetSpmMin": 16,
+          "targetSpmMax": 18,
+          "effortHint": "Easy",
+          "coachCue": "Lower HR."
+        }
+      ]
+    },
+    {
+      "id": "plan_17",
+      "weekNumber": 6,
+      "dateStr": "2027-01-17",
+      "title": "W6 • 2 × 2,000m",
+      "subtitle": "2 × 2,000m / 4m rest",
+      "workoutType": "INTERVALS",
+      "targetDurationMinutes": 29,
+      "targetSpmMin": 22,
+      "targetSpmMax": 24,
+      "completedWorkoutId": null,
+      "blocks": [
+        {
+          "name": "Warm-Up",
+          "durationSeconds": 180,
+          "targetSpmMin": 18,
+          "targetSpmMax": 20,
+          "effortHint": "Light",
+          "coachCue": "Prepare legs."
+        },
+        {
+          "name": "Rep 1/2",
+          "durationSeconds": 560,
+          "targetSpmMin": 22,
+          "targetSpmMax": 24,
+          "effortHint": "~2:36.0/500m",
+          "coachCue": "Controlled split (~2:36.0/500m)."
+        },
+        {
+          "name": "Rest",
+          "durationSeconds": 240,
+          "targetSpmMin": 0,
+          "targetSpmMax": 16,
+          "effortHint": "Full rest",
+          "coachCue": "Let HR drop."
+        },
+        {
+          "name": "Rep 2/2",
+          "durationSeconds": 560,
+          "targetSpmMin": 22,
+          "targetSpmMax": 24,
+          "effortHint": "~2:36.0/500m",
+          "coachCue": "Controlled split (~2:36.0/500m)."
+        },
+        {
+          "name": "Cool-Down",
+          "durationSeconds": 180,
+          "targetSpmMin": 16,
+          "targetSpmMax": 18,
+          "effortHint": "Easy",
+          "coachCue": "Clear legs."
+        }
+      ]
+    },
+    {
+      "id": "plan_18",
+      "weekNumber": 6,
+      "dateStr": "2027-01-20",
+      "title": "W6 • 7.500m Steady",
+      "subtitle": "7.500m Zone 2 (~2:40.0/500m)",
+      "workoutType": "STEADY_STATE",
+      "targetDurationMinutes": 46,
+      "targetSpmMin": 20,
+      "targetSpmMax": 22,
+      "completedWorkoutId": null,
+      "blocks": [
+        {
+          "name": "Warm-Up",
+          "durationSeconds": 180,
+          "targetSpmMin": 18,
+          "targetSpmMax": 20,
+          "effortHint": "Light",
+          "coachCue": "Smooth posture."
+        },
+        {
+          "name": "7500m Steady",
+          "durationSeconds": 2400,
+          "targetSpmMin": 20,
+          "targetSpmMax": 22,
+          "effortHint": "~2:40.0/500m",
+          "coachCue": "Even Zone 2 pacing."
+        },
+        {
+          "name": "Cool-Down",
+          "durationSeconds": 180,
+          "targetSpmMin": 16,
+          "targetSpmMax": 18,
+          "effortHint": "Easy",
+          "coachCue": "Lower HR."
+        }
+      ]
+    },
+    {
+      "id": "plan_19",
+      "weekNumber": 7,
+      "dateStr": "2027-01-22",
+      "title": "W7 • 7.500m Steady",
+      "subtitle": "7.500m Zone 2 (~2:40.0/500m)",
+      "workoutType": "STEADY_STATE",
+      "targetDurationMinutes": 46,
+      "targetSpmMin": 20,
+      "targetSpmMax": 22,
+      "completedWorkoutId": null,
+      "blocks": [
+        {
+          "name": "Warm-Up",
+          "durationSeconds": 180,
+          "targetSpmMin": 18,
+          "targetSpmMax": 20,
+          "effortHint": "Light",
+          "coachCue": "Smooth posture."
+        },
+        {
+          "name": "7500m Steady",
+          "durationSeconds": 2400,
+          "targetSpmMin": 20,
+          "targetSpmMax": 22,
+          "effortHint": "~2:40.0/500m",
+          "coachCue": "Even Zone 2 pacing."
+        },
+        {
+          "name": "Cool-Down",
+          "durationSeconds": 180,
+          "targetSpmMin": 16,
+          "targetSpmMax": 18,
+          "effortHint": "Easy",
+          "coachCue": "Lower HR."
+        }
+      ]
+    },
+    {
+      "id": "plan_20",
+      "weekNumber": 7,
+      "dateStr": "2027-01-24",
+      "title": "W7 • 6 × 500m",
+      "subtitle": "6 × 500m / 2m rest",
+      "workoutType": "INTERVALS",
+      "targetDurationMinutes": 30,
+      "targetSpmMin": 22,
+      "targetSpmMax": 24,
+      "completedWorkoutId": null,
+      "blocks": [
+        {
+          "name": "Warm-Up",
+          "durationSeconds": 180,
+          "targetSpmMin": 18,
+          "targetSpmMax": 20,
+          "effortHint": "Light",
+          "coachCue": "Prepare legs."
+        },
+        {
+          "name": "Rep 1/6",
+          "durationSeconds": 140,
+          "targetSpmMin": 22,
+          "targetSpmMax": 24,
+          "effortHint": "~2:36.0/500m",
+          "coachCue": "Controlled split (~2:36.0/500m)."
+        },
+        {
+          "name": "Rest",
+          "durationSeconds": 120,
+          "targetSpmMin": 0,
+          "targetSpmMax": 16,
+          "effortHint": "Full rest",
+          "coachCue": "Let HR drop."
+        },
+        {
+          "name": "Rep 2/6",
+          "durationSeconds": 140,
+          "targetSpmMin": 22,
+          "targetSpmMax": 24,
+          "effortHint": "~2:36.0/500m",
+          "coachCue": "Controlled split (~2:36.0/500m)."
+        },
+        {
+          "name": "Rest",
+          "durationSeconds": 120,
+          "targetSpmMin": 0,
+          "targetSpmMax": 16,
+          "effortHint": "Full rest",
+          "coachCue": "Let HR drop."
+        },
+        {
+          "name": "Rep 3/6",
+          "durationSeconds": 140,
+          "targetSpmMin": 22,
+          "targetSpmMax": 24,
+          "effortHint": "~2:36.0/500m",
+          "coachCue": "Controlled split (~2:36.0/500m)."
+        },
+        {
+          "name": "Rest",
+          "durationSeconds": 120,
+          "targetSpmMin": 0,
+          "targetSpmMax": 16,
+          "effortHint": "Full rest",
+          "coachCue": "Let HR drop."
+        },
+        {
+          "name": "Rep 4/6",
+          "durationSeconds": 140,
+          "targetSpmMin": 22,
+          "targetSpmMax": 24,
+          "effortHint": "~2:36.0/500m",
+          "coachCue": "Controlled split (~2:36.0/500m)."
+        },
+        {
+          "name": "Rest",
+          "durationSeconds": 120,
+          "targetSpmMin": 0,
+          "targetSpmMax": 16,
+          "effortHint": "Full rest",
+          "coachCue": "Let HR drop."
+        },
+        {
+          "name": "Rep 5/6",
+          "durationSeconds": 140,
+          "targetSpmMin": 22,
+          "targetSpmMax": 24,
+          "effortHint": "~2:36.0/500m",
+          "coachCue": "Controlled split (~2:36.0/500m)."
+        },
+        {
+          "name": "Rest",
+          "durationSeconds": 120,
+          "targetSpmMin": 0,
+          "targetSpmMax": 16,
+          "effortHint": "Full rest",
+          "coachCue": "Let HR drop."
+        },
+        {
+          "name": "Rep 6/6",
+          "durationSeconds": 140,
+          "targetSpmMin": 22,
+          "targetSpmMax": 24,
+          "effortHint": "~2:36.0/500m",
+          "coachCue": "Controlled split (~2:36.0/500m)."
+        },
+        {
+          "name": "Cool-Down",
+          "durationSeconds": 180,
+          "targetSpmMin": 16,
+          "targetSpmMax": 18,
+          "effortHint": "Easy",
+          "coachCue": "Clear legs."
+        }
+      ]
+    },
+    {
+      "id": "plan_21",
+      "weekNumber": 7,
+      "dateStr": "2027-01-27",
+      "title": "W7 • 8.000m Steady",
+      "subtitle": "8.000m Zone 2 (~2:40.0/500m)",
+      "workoutType": "STEADY_STATE",
+      "targetDurationMinutes": 49,
+      "targetSpmMin": 20,
+      "targetSpmMax": 22,
+      "completedWorkoutId": null,
+      "blocks": [
+        {
+          "name": "Warm-Up",
+          "durationSeconds": 180,
+          "targetSpmMin": 18,
+          "targetSpmMax": 20,
+          "effortHint": "Light",
+          "coachCue": "Smooth posture."
+        },
+        {
+          "name": "8000m Steady",
+          "durationSeconds": 2560,
+          "targetSpmMin": 20,
+          "targetSpmMax": 22,
+          "effortHint": "~2:40.0/500m",
+          "coachCue": "Even Zone 2 pacing."
+        },
+        {
+          "name": "Cool-Down",
+          "durationSeconds": 180,
+          "targetSpmMin": 16,
+          "targetSpmMax": 18,
+          "effortHint": "Easy",
+          "coachCue": "Lower HR."
+        }
+      ]
+    },
+    {
+      "id": "plan_22",
+      "weekNumber": 8,
+      "dateStr": "2027-01-29",
+      "title": "W8 • 8.000m Steady",
+      "subtitle": "8.000m Zone 2 (~2:40.0/500m)",
+      "workoutType": "STEADY_STATE",
+      "targetDurationMinutes": 49,
+      "targetSpmMin": 20,
+      "targetSpmMax": 22,
+      "completedWorkoutId": null,
+      "blocks": [
+        {
+          "name": "Warm-Up",
+          "durationSeconds": 180,
+          "targetSpmMin": 18,
+          "targetSpmMax": 20,
+          "effortHint": "Light",
+          "coachCue": "Smooth posture."
+        },
+        {
+          "name": "8000m Steady",
+          "durationSeconds": 2560,
+          "targetSpmMin": 20,
+          "targetSpmMax": 22,
+          "effortHint": "~2:40.0/500m",
+          "coachCue": "Even Zone 2 pacing."
+        },
+        {
+          "name": "Cool-Down",
+          "durationSeconds": 180,
+          "targetSpmMin": 16,
+          "targetSpmMax": 18,
+          "effortHint": "Easy",
+          "coachCue": "Lower HR."
+        }
+      ]
+    },
+    {
+      "id": "plan_23",
+      "weekNumber": 8,
+      "dateStr": "2027-01-31",
+      "title": "W8 • 4 × 750m",
+      "subtitle": "4 × 750m / 2m rest",
+      "workoutType": "INTERVALS",
+      "targetDurationMinutes": 26,
+      "targetSpmMin": 22,
+      "targetSpmMax": 24,
+      "completedWorkoutId": null,
+      "blocks": [
+        {
+          "name": "Warm-Up",
+          "durationSeconds": 180,
+          "targetSpmMin": 18,
+          "targetSpmMax": 20,
+          "effortHint": "Light",
+          "coachCue": "Prepare legs."
+        },
+        {
+          "name": "Rep 1/4",
+          "durationSeconds": 210,
+          "targetSpmMin": 22,
+          "targetSpmMax": 24,
+          "effortHint": "~2:36.0/500m",
+          "coachCue": "Controlled split (~2:36.0/500m)."
+        },
+        {
+          "name": "Rest",
+          "durationSeconds": 120,
+          "targetSpmMin": 0,
+          "targetSpmMax": 16,
+          "effortHint": "Full rest",
+          "coachCue": "Let HR drop."
+        },
+        {
+          "name": "Rep 2/4",
+          "durationSeconds": 210,
+          "targetSpmMin": 22,
+          "targetSpmMax": 24,
+          "effortHint": "~2:36.0/500m",
+          "coachCue": "Controlled split (~2:36.0/500m)."
+        },
+        {
+          "name": "Rest",
+          "durationSeconds": 120,
+          "targetSpmMin": 0,
+          "targetSpmMax": 16,
+          "effortHint": "Full rest",
+          "coachCue": "Let HR drop."
+        },
+        {
+          "name": "Rep 3/4",
+          "durationSeconds": 210,
+          "targetSpmMin": 22,
+          "targetSpmMax": 24,
+          "effortHint": "~2:36.0/500m",
+          "coachCue": "Controlled split (~2:36.0/500m)."
+        },
+        {
+          "name": "Rest",
+          "durationSeconds": 120,
+          "targetSpmMin": 0,
+          "targetSpmMax": 16,
+          "effortHint": "Full rest",
+          "coachCue": "Let HR drop."
+        },
+        {
+          "name": "Rep 4/4",
+          "durationSeconds": 210,
+          "targetSpmMin": 22,
+          "targetSpmMax": 24,
+          "effortHint": "~2:36.0/500m",
+          "coachCue": "Controlled split (~2:36.0/500m)."
+        },
+        {
+          "name": "Cool-Down",
+          "durationSeconds": 180,
+          "targetSpmMin": 16,
+          "targetSpmMax": 18,
+          "effortHint": "Easy",
+          "coachCue": "Clear legs."
+        }
+      ]
+    },
+    {
+      "id": "plan_24",
+      "weekNumber": 8,
+      "dateStr": "2027-02-03",
+      "title": "W8 • Progress Check-In",
+      "subtitle": "18 min • 12-min Zone 2 Benchmark Re-Test",
+      "workoutType": "BENCHMARK",
+      "targetDurationMinutes": 18,
+      "targetSpmMin": 20,
+      "targetSpmMax": 22,
+      "completedWorkoutId": null,
+      "blocks": [
+        {
+          "name": "Warm-Up & Drag Check",
+          "durationSeconds": 180,
+          "targetSpmMin": 18,
+          "targetSpmMax": 20,
+          "effortHint": "Easy (RPE 4)",
+          "coachCue": "Verify 115–125 Drag Factor (damper ~4–5)."
+        },
+        {
+          "name": "12-Min Baseline",
+          "durationSeconds": 720,
+          "targetSpmMin": 20,
+          "targetSpmMax": 22,
+          "effortHint": "Zone 2 (RPE 5–6)",
+          "coachCue": "Steady, conversational pace — no sprinting."
+        },
+        {
+          "name": "Cool-Down",
+          "durationSeconds": 180,
+          "targetSpmMin": 16,
+          "targetSpmMax": 18,
+          "effortHint": "Light (RPE 3)",
+          "coachCue": "Gradual paddle to lower heart rate."
+        }
+      ]
+    },
+    {
+      "id": "plan_25",
+      "weekNumber": 9,
+      "dateStr": "2027-02-05",
+      "title": "W9 • 8.500m Steady",
+      "subtitle": "8.500m Zone 2 (~2:40.0/500m)",
+      "workoutType": "STEADY_STATE",
+      "targetDurationMinutes": 51,
+      "targetSpmMin": 20,
+      "targetSpmMax": 22,
+      "completedWorkoutId": null,
+      "blocks": [
+        {
+          "name": "Warm-Up",
+          "durationSeconds": 180,
+          "targetSpmMin": 18,
+          "targetSpmMax": 20,
+          "effortHint": "Light",
+          "coachCue": "Smooth posture."
+        },
+        {
+          "name": "8500m Steady",
+          "durationSeconds": 2720,
+          "targetSpmMin": 20,
+          "targetSpmMax": 22,
+          "effortHint": "~2:40.0/500m",
+          "coachCue": "Even Zone 2 pacing."
+        },
+        {
+          "name": "Cool-Down",
+          "durationSeconds": 180,
+          "targetSpmMin": 16,
+          "targetSpmMax": 18,
+          "effortHint": "Easy",
+          "coachCue": "Lower HR."
+        }
+      ]
+    },
+    {
+      "id": "plan_26",
+      "weekNumber": 9,
+      "dateStr": "2027-02-07",
+      "title": "W9 • 3 × 1,000m",
+      "subtitle": "3 × 1,000m / 3m rest",
+      "workoutType": "INTERVALS",
+      "targetDurationMinutes": 26,
+      "targetSpmMin": 22,
+      "targetSpmMax": 24,
+      "completedWorkoutId": null,
+      "blocks": [
+        {
+          "name": "Warm-Up",
+          "durationSeconds": 180,
+          "targetSpmMin": 18,
+          "targetSpmMax": 20,
+          "effortHint": "Light",
+          "coachCue": "Prepare legs."
+        },
+        {
+          "name": "Rep 1/3",
+          "durationSeconds": 280,
+          "targetSpmMin": 22,
+          "targetSpmMax": 24,
+          "effortHint": "~2:36.0/500m",
+          "coachCue": "Controlled split (~2:36.0/500m)."
+        },
+        {
+          "name": "Rest",
+          "durationSeconds": 180,
+          "targetSpmMin": 0,
+          "targetSpmMax": 16,
+          "effortHint": "Full rest",
+          "coachCue": "Let HR drop."
+        },
+        {
+          "name": "Rep 2/3",
+          "durationSeconds": 280,
+          "targetSpmMin": 22,
+          "targetSpmMax": 24,
+          "effortHint": "~2:36.0/500m",
+          "coachCue": "Controlled split (~2:36.0/500m)."
+        },
+        {
+          "name": "Rest",
+          "durationSeconds": 180,
+          "targetSpmMin": 0,
+          "targetSpmMax": 16,
+          "effortHint": "Full rest",
+          "coachCue": "Let HR drop."
+        },
+        {
+          "name": "Rep 3/3",
+          "durationSeconds": 280,
+          "targetSpmMin": 22,
+          "targetSpmMax": 24,
+          "effortHint": "~2:36.0/500m",
+          "coachCue": "Controlled split (~2:36.0/500m)."
+        },
+        {
+          "name": "Cool-Down",
+          "durationSeconds": 180,
+          "targetSpmMin": 16,
+          "targetSpmMax": 18,
+          "effortHint": "Easy",
+          "coachCue": "Clear legs."
+        }
+      ]
+    },
+    {
+      "id": "plan_27",
+      "weekNumber": 9,
+      "dateStr": "2027-02-10",
+      "title": "W9 • 9.000m Steady",
+      "subtitle": "9.000m Zone 2 (~2:40.0/500m)",
+      "workoutType": "STEADY_STATE",
+      "targetDurationMinutes": 54,
+      "targetSpmMin": 20,
+      "targetSpmMax": 22,
+      "completedWorkoutId": null,
+      "blocks": [
+        {
+          "name": "Warm-Up",
+          "durationSeconds": 180,
+          "targetSpmMin": 18,
+          "targetSpmMax": 20,
+          "effortHint": "Light",
+          "coachCue": "Smooth posture."
+        },
+        {
+          "name": "9000m Steady",
+          "durationSeconds": 2880,
+          "targetSpmMin": 20,
+          "targetSpmMax": 22,
+          "effortHint": "~2:40.0/500m",
+          "coachCue": "Even Zone 2 pacing."
+        },
+        {
+          "name": "Cool-Down",
+          "durationSeconds": 180,
+          "targetSpmMin": 16,
+          "targetSpmMax": 18,
+          "effortHint": "Easy",
+          "coachCue": "Lower HR."
+        }
+      ]
+    },
+    {
+      "id": "plan_28",
+      "weekNumber": 10,
+      "dateStr": "2027-02-12",
+      "title": "W10 • 9.000m Steady",
+      "subtitle": "9.000m Zone 2 (~2:40.0/500m)",
+      "workoutType": "STEADY_STATE",
+      "targetDurationMinutes": 54,
+      "targetSpmMin": 20,
+      "targetSpmMax": 22,
+      "completedWorkoutId": null,
+      "blocks": [
+        {
+          "name": "Warm-Up",
+          "durationSeconds": 180,
+          "targetSpmMin": 18,
+          "targetSpmMax": 20,
+          "effortHint": "Light",
+          "coachCue": "Smooth posture."
+        },
+        {
+          "name": "9000m Steady",
+          "durationSeconds": 2880,
+          "targetSpmMin": 20,
+          "targetSpmMax": 22,
+          "effortHint": "~2:40.0/500m",
+          "coachCue": "Even Zone 2 pacing."
+        },
+        {
+          "name": "Cool-Down",
+          "durationSeconds": 180,
+          "targetSpmMin": 16,
+          "targetSpmMax": 18,
+          "effortHint": "Easy",
+          "coachCue": "Lower HR."
+        }
+      ]
+    },
+    {
+      "id": "plan_29",
+      "weekNumber": 10,
+      "dateStr": "2027-02-14",
+      "title": "W10 • 2 × 2,000m",
+      "subtitle": "2 × 2,000m / 4m rest",
+      "workoutType": "INTERVALS",
+      "targetDurationMinutes": 29,
+      "targetSpmMin": 22,
+      "targetSpmMax": 24,
+      "completedWorkoutId": null,
+      "blocks": [
+        {
+          "name": "Warm-Up",
+          "durationSeconds": 180,
+          "targetSpmMin": 18,
+          "targetSpmMax": 20,
+          "effortHint": "Light",
+          "coachCue": "Prepare legs."
+        },
+        {
+          "name": "Rep 1/2",
+          "durationSeconds": 560,
+          "targetSpmMin": 22,
+          "targetSpmMax": 24,
+          "effortHint": "~2:36.0/500m",
+          "coachCue": "Controlled split (~2:36.0/500m)."
+        },
+        {
+          "name": "Rest",
+          "durationSeconds": 240,
+          "targetSpmMin": 0,
+          "targetSpmMax": 16,
+          "effortHint": "Full rest",
+          "coachCue": "Let HR drop."
+        },
+        {
+          "name": "Rep 2/2",
+          "durationSeconds": 560,
+          "targetSpmMin": 22,
+          "targetSpmMax": 24,
+          "effortHint": "~2:36.0/500m",
+          "coachCue": "Controlled split (~2:36.0/500m)."
+        },
+        {
+          "name": "Cool-Down",
+          "durationSeconds": 180,
+          "targetSpmMin": 16,
+          "targetSpmMax": 18,
+          "effortHint": "Easy",
+          "coachCue": "Clear legs."
+        }
+      ]
+    },
+    {
+      "id": "plan_30",
+      "weekNumber": 10,
+      "dateStr": "2027-02-17",
+      "title": "W10 • 9.500m Steady",
+      "subtitle": "9.500m Zone 2 (~2:40.0/500m)",
+      "workoutType": "STEADY_STATE",
+      "targetDurationMinutes": 57,
+      "targetSpmMin": 20,
+      "targetSpmMax": 22,
+      "completedWorkoutId": null,
+      "blocks": [
+        {
+          "name": "Warm-Up",
+          "durationSeconds": 180,
+          "targetSpmMin": 18,
+          "targetSpmMax": 20,
+          "effortHint": "Light",
+          "coachCue": "Smooth posture."
+        },
+        {
+          "name": "9500m Steady",
+          "durationSeconds": 3040,
+          "targetSpmMin": 20,
+          "targetSpmMax": 22,
+          "effortHint": "~2:40.0/500m",
+          "coachCue": "Even Zone 2 pacing."
+        },
+        {
+          "name": "Cool-Down",
+          "durationSeconds": 180,
+          "targetSpmMin": 16,
+          "targetSpmMax": 18,
+          "effortHint": "Easy",
+          "coachCue": "Lower HR."
+        }
+      ]
+    },
+    {
+      "id": "plan_31",
+      "weekNumber": 11,
+      "dateStr": "2027-02-19",
+      "title": "W11 • 9.500m Steady",
+      "subtitle": "9.500m Zone 2 (~2:40.0/500m)",
+      "workoutType": "STEADY_STATE",
+      "targetDurationMinutes": 57,
+      "targetSpmMin": 20,
+      "targetSpmMax": 22,
+      "completedWorkoutId": null,
+      "blocks": [
+        {
+          "name": "Warm-Up",
+          "durationSeconds": 180,
+          "targetSpmMin": 18,
+          "targetSpmMax": 20,
+          "effortHint": "Light",
+          "coachCue": "Smooth posture."
+        },
+        {
+          "name": "9500m Steady",
+          "durationSeconds": 3040,
+          "targetSpmMin": 20,
+          "targetSpmMax": 22,
+          "effortHint": "~2:40.0/500m",
+          "coachCue": "Even Zone 2 pacing."
+        },
+        {
+          "name": "Cool-Down",
+          "durationSeconds": 180,
+          "targetSpmMin": 16,
+          "targetSpmMax": 18,
+          "effortHint": "Easy",
+          "coachCue": "Lower HR."
+        }
+      ]
+    },
+    {
+      "id": "plan_32",
+      "weekNumber": 11,
+      "dateStr": "2027-02-21",
+      "title": "W11 • 6 × 500m",
+      "subtitle": "6 × 500m / 2m rest",
+      "workoutType": "INTERVALS",
+      "targetDurationMinutes": 30,
+      "targetSpmMin": 22,
+      "targetSpmMax": 24,
+      "completedWorkoutId": null,
+      "blocks": [
+        {
+          "name": "Warm-Up",
+          "durationSeconds": 180,
+          "targetSpmMin": 18,
+          "targetSpmMax": 20,
+          "effortHint": "Light",
+          "coachCue": "Prepare legs."
+        },
+        {
+          "name": "Rep 1/6",
+          "durationSeconds": 140,
+          "targetSpmMin": 22,
+          "targetSpmMax": 24,
+          "effortHint": "~2:36.0/500m",
+          "coachCue": "Controlled split (~2:36.0/500m)."
+        },
+        {
+          "name": "Rest",
+          "durationSeconds": 120,
+          "targetSpmMin": 0,
+          "targetSpmMax": 16,
+          "effortHint": "Full rest",
+          "coachCue": "Let HR drop."
+        },
+        {
+          "name": "Rep 2/6",
+          "durationSeconds": 140,
+          "targetSpmMin": 22,
+          "targetSpmMax": 24,
+          "effortHint": "~2:36.0/500m",
+          "coachCue": "Controlled split (~2:36.0/500m)."
+        },
+        {
+          "name": "Rest",
+          "durationSeconds": 120,
+          "targetSpmMin": 0,
+          "targetSpmMax": 16,
+          "effortHint": "Full rest",
+          "coachCue": "Let HR drop."
+        },
+        {
+          "name": "Rep 3/6",
+          "durationSeconds": 140,
+          "targetSpmMin": 22,
+          "targetSpmMax": 24,
+          "effortHint": "~2:36.0/500m",
+          "coachCue": "Controlled split (~2:36.0/500m)."
+        },
+        {
+          "name": "Rest",
+          "durationSeconds": 120,
+          "targetSpmMin": 0,
+          "targetSpmMax": 16,
+          "effortHint": "Full rest",
+          "coachCue": "Let HR drop."
+        },
+        {
+          "name": "Rep 4/6",
+          "durationSeconds": 140,
+          "targetSpmMin": 22,
+          "targetSpmMax": 24,
+          "effortHint": "~2:36.0/500m",
+          "coachCue": "Controlled split (~2:36.0/500m)."
+        },
+        {
+          "name": "Rest",
+          "durationSeconds": 120,
+          "targetSpmMin": 0,
+          "targetSpmMax": 16,
+          "effortHint": "Full rest",
+          "coachCue": "Let HR drop."
+        },
+        {
+          "name": "Rep 5/6",
+          "durationSeconds": 140,
+          "targetSpmMin": 22,
+          "targetSpmMax": 24,
+          "effortHint": "~2:36.0/500m",
+          "coachCue": "Controlled split (~2:36.0/500m)."
+        },
+        {
+          "name": "Rest",
+          "durationSeconds": 120,
+          "targetSpmMin": 0,
+          "targetSpmMax": 16,
+          "effortHint": "Full rest",
+          "coachCue": "Let HR drop."
+        },
+        {
+          "name": "Rep 6/6",
+          "durationSeconds": 140,
+          "targetSpmMin": 22,
+          "targetSpmMax": 24,
+          "effortHint": "~2:36.0/500m",
+          "coachCue": "Controlled split (~2:36.0/500m)."
+        },
+        {
+          "name": "Cool-Down",
+          "durationSeconds": 180,
+          "targetSpmMin": 16,
+          "targetSpmMax": 18,
+          "effortHint": "Easy",
+          "coachCue": "Clear legs."
+        }
+      ]
+    },
+    {
+      "id": "plan_33",
+      "weekNumber": 11,
+      "dateStr": "2027-02-24",
+      "title": "W11 • 10.000m Steady",
+      "subtitle": "10.000m Zone 2 (~2:40.0/500m)",
+      "workoutType": "STEADY_STATE",
+      "targetDurationMinutes": 59,
+      "targetSpmMin": 20,
+      "targetSpmMax": 22,
+      "completedWorkoutId": null,
+      "blocks": [
+        {
+          "name": "Warm-Up",
+          "durationSeconds": 180,
+          "targetSpmMin": 18,
+          "targetSpmMax": 20,
+          "effortHint": "Light",
+          "coachCue": "Smooth posture."
+        },
+        {
+          "name": "10000m Steady",
+          "durationSeconds": 3200,
+          "targetSpmMin": 20,
+          "targetSpmMax": 22,
+          "effortHint": "~2:40.0/500m",
+          "coachCue": "Even Zone 2 pacing."
+        },
+        {
+          "name": "Cool-Down",
+          "durationSeconds": 180,
+          "targetSpmMin": 16,
+          "targetSpmMax": 18,
+          "effortHint": "Easy",
+          "coachCue": "Lower HR."
+        }
+      ]
+    },
+    {
+      "id": "plan_34",
+      "weekNumber": 12,
+      "dateStr": "2027-02-26",
+      "title": "W12 • 9.500m Steady",
+      "subtitle": "9.500m Zone 2 (~2:40.0/500m)",
+      "workoutType": "STEADY_STATE",
+      "targetDurationMinutes": 57,
+      "targetSpmMin": 20,
+      "targetSpmMax": 22,
+      "completedWorkoutId": null,
+      "blocks": [
+        {
+          "name": "Warm-Up",
+          "durationSeconds": 180,
+          "targetSpmMin": 18,
+          "targetSpmMax": 20,
+          "effortHint": "Light",
+          "coachCue": "Smooth posture."
+        },
+        {
+          "name": "9500m Steady",
+          "durationSeconds": 3040,
+          "targetSpmMin": 20,
+          "targetSpmMax": 22,
+          "effortHint": "~2:40.0/500m",
+          "coachCue": "Even Zone 2 pacing."
+        },
+        {
+          "name": "Cool-Down",
+          "durationSeconds": 180,
+          "targetSpmMin": 16,
+          "targetSpmMax": 18,
+          "effortHint": "Easy",
+          "coachCue": "Lower HR."
+        }
+      ]
+    },
+    {
+      "id": "plan_35",
+      "weekNumber": 12,
+      "dateStr": "2027-02-28",
+      "title": "W12 • 4 × 750m",
+      "subtitle": "4 × 750m / 2m rest",
+      "workoutType": "INTERVALS",
+      "targetDurationMinutes": 26,
+      "targetSpmMin": 22,
+      "targetSpmMax": 24,
+      "completedWorkoutId": null,
+      "blocks": [
+        {
+          "name": "Warm-Up",
+          "durationSeconds": 180,
+          "targetSpmMin": 18,
+          "targetSpmMax": 20,
+          "effortHint": "Light",
+          "coachCue": "Prepare legs."
+        },
+        {
+          "name": "Rep 1/4",
+          "durationSeconds": 210,
+          "targetSpmMin": 22,
+          "targetSpmMax": 24,
+          "effortHint": "~2:36.0/500m",
+          "coachCue": "Controlled split (~2:36.0/500m)."
+        },
+        {
+          "name": "Rest",
+          "durationSeconds": 120,
+          "targetSpmMin": 0,
+          "targetSpmMax": 16,
+          "effortHint": "Full rest",
+          "coachCue": "Let HR drop."
+        },
+        {
+          "name": "Rep 2/4",
+          "durationSeconds": 210,
+          "targetSpmMin": 22,
+          "targetSpmMax": 24,
+          "effortHint": "~2:36.0/500m",
+          "coachCue": "Controlled split (~2:36.0/500m)."
+        },
+        {
+          "name": "Rest",
+          "durationSeconds": 120,
+          "targetSpmMin": 0,
+          "targetSpmMax": 16,
+          "effortHint": "Full rest",
+          "coachCue": "Let HR drop."
+        },
+        {
+          "name": "Rep 3/4",
+          "durationSeconds": 210,
+          "targetSpmMin": 22,
+          "targetSpmMax": 24,
+          "effortHint": "~2:36.0/500m",
+          "coachCue": "Controlled split (~2:36.0/500m)."
+        },
+        {
+          "name": "Rest",
+          "durationSeconds": 120,
+          "targetSpmMin": 0,
+          "targetSpmMax": 16,
+          "effortHint": "Full rest",
+          "coachCue": "Let HR drop."
+        },
+        {
+          "name": "Rep 4/4",
+          "durationSeconds": 210,
+          "targetSpmMin": 22,
+          "targetSpmMax": 24,
+          "effortHint": "~2:36.0/500m",
+          "coachCue": "Controlled split (~2:36.0/500m)."
+        },
+        {
+          "name": "Cool-Down",
+          "durationSeconds": 180,
+          "targetSpmMin": 16,
+          "targetSpmMax": 18,
+          "effortHint": "Easy",
+          "coachCue": "Clear legs."
+        }
+      ]
+    },
+    {
+      "id": "plan_36",
+      "weekNumber": 12,
+      "dateStr": "2027-03-03",
+      "title": "W12 • Progress Check-In",
+      "subtitle": "18 min • 12-min Zone 2 Benchmark Re-Test",
+      "workoutType": "BENCHMARK",
+      "targetDurationMinutes": 18,
+      "targetSpmMin": 20,
+      "targetSpmMax": 22,
+      "completedWorkoutId": null,
+      "blocks": [
+        {
+          "name": "Warm-Up & Drag Check",
+          "durationSeconds": 180,
+          "targetSpmMin": 18,
+          "targetSpmMax": 20,
+          "effortHint": "Easy (RPE 4)",
+          "coachCue": "Verify 115–125 Drag Factor (damper ~4–5)."
+        },
+        {
+          "name": "12-Min Baseline",
+          "durationSeconds": 720,
+          "targetSpmMin": 20,
+          "targetSpmMax": 22,
+          "effortHint": "Zone 2 (RPE 5–6)",
+          "coachCue": "Steady, conversational pace — no sprinting."
+        },
+        {
+          "name": "Cool-Down",
+          "durationSeconds": 180,
+          "targetSpmMin": 16,
+          "targetSpmMax": 18,
+          "effortHint": "Light (RPE 3)",
+          "coachCue": "Gradual paddle to lower heart rate."
+        }
+      ]
+    }
+  ]
+}

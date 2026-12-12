@@ -197,6 +197,25 @@ h1, h2, h3, p { margin: 0; }
   background: var(--surface-2);
   margin-top: 4px;
 }
+.splits-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.splits-table th {
+  text-align: left;
+  color: var(--muted);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding: 5px 4px;
+  border-bottom: 1px solid var(--border);
+}
+.splits-table td {
+  padding: 6px 4px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+}
 
 canvas.chart {
   width: 100%;

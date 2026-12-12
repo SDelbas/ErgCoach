@@ -641,6 +641,55 @@ function renderModal() {
 
   if (activeModal.type === 'debrief') {
     const { workout: w, analysis, adaptation } = activeModal.payload;
+    const splits = w.splits || [];
+    const calHr = RowingMath.caloriesPerHour(w.avgWatts || 0);
+    const wPerBpm = (w.avgHeartRate > 60 && w.avgWatts > 0) ? (w.avgWatts / w.avgHeartRate).toFixed(2) : '--';
+    const wPerKg = (w.avgWatts > 0 && w.weightKgAtTime > 40) ? (w.avgWatts / w.weightKgAtTime).toFixed(2) : '--';
+    const hrZone = classifyHrZone(w.avgHeartRate);
+    const winsToShow = (w.microWins && w.microWins.length > 0) ? w.microWins : analysis.microWins;
+
+    // Pacing & HR insight calculation
+    let pacingNote = 'Steady pacing recorded.';
+    if (splits.length >= 2) {
+      const paces = splits.map((s) => s.paceSec500).filter((p) => p > 60);
+      const fastest = Math.min(...paces);
+      const slowest = Math.max(...paces);
+      const hrs = splits.map((s) => s.heartRate).filter((h) => h > 50);
+      const peakHr = hrs.length ? Math.max(...hrs) : w.maxHeartRate;
+      const lastHr = hrs.length ? hrs[hrs.length - 1] : null;
+      const dropStr = (peakHr && lastHr && peakHr - lastHr >= 5)
+        ? ` HR recovered ${peakHr - lastHr} bpm (${peakHr} → ${lastHr} bpm).`
+        : '';
+      pacingNote = `Split range: ${RowingMath.formatPace(fastest)} fastest to ${RowingMath.formatPace(slowest)} slowest.${dropStr}`;
+    }
+
+    const splitsTableHtml = splits.length ? `
+      <div class="subcard stack-sm">
+        <div class="row-between">
+          <span class="kicker sky">PACE & HEART RATE BY SPLIT</span>
+          <span class="muted" style="font-size:10px"><span class="teal">■ Pace</span> &nbsp;<span class="coral">■ HR</span></span>
+        </div>
+        <canvas id="debrief-splits-canvas" class="chart" width="420" height="120"></canvas>
+        <table class="splits-table">
+          <thead>
+            <tr><th>#</th><th>Dist</th><th>Pace</th><th>W</th><th>SPM</th><th>HR</th></tr>
+          </thead>
+          <tbody>
+            ${splits.map((s) => {
+              const z = classifyHrZone(s.heartRate);
+              return `<tr>
+                <td class="muted">${s.index}</td>
+                <td>${s.distanceMeters}m</td>
+                <td class="teal" style="font-weight:700">${RowingMath.formatPace(s.paceSec500)}</td>
+                <td>${s.watts || '--'}</td>
+                <td class="amber">${s.strokeRate || '--'}</td>
+                <td class="${z ? z.cls : 'muted'}" style="font-weight:700">${s.heartRate || '--'}</td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>` : '';
+
     root.innerHTML = `
       <div class="modal-backdrop" id="modal-bg">
         <div class="modal stack">
@@ -648,19 +697,41 @@ function renderModal() {
             <div class="title-md teal">Session Debriefing</div>
             <div class="muted">${escapeHtml(w.title)} • ${RowingMath.formatDuration(w.durationSeconds)} • RPE ${w.rpe}/10</div>
           </div>
+
           <div class="grid-4">
             <div class="subcard" style="text-align:center"><div class="kicker muted">Meters</div><div class="title-sm teal">${w.distanceMeters}m</div></div>
-            <div class="subcard" style="text-align:center"><div class="kicker muted">Split</div><div class="title-sm teal">${RowingMath.formatPace(w.avgPaceSec500)}</div></div>
+            <div class="subcard" style="text-align:center"><div class="kicker muted">Avg Split</div><div class="title-sm teal">${RowingMath.formatPace(w.avgPaceSec500)}</div></div>
+            <div class="subcard" style="text-align:center"><div class="kicker muted">Best</div><div class="title-sm sky">${RowingMath.formatPace(w.bestPaceSec500 || w.avgPaceSec500)}</div></div>
             <div class="subcard" style="text-align:center"><div class="kicker muted">Kcal</div><div class="title-sm amber">${w.calories}</div></div>
-            <div class="subcard" style="text-align:center"><div class="kicker muted">Power</div><div class="title-sm sky">${w.avgWatts}W</div></div>
           </div>
-          <div style="font-size:13px;line-height:1.45">${escapeHtml(analysis.coachSummary)}</div>
+
+          <div class="grid-4">
+            <div class="subcard" style="text-align:center"><div class="kicker muted">Avg HR</div><div class="title-sm ${hrZone ? hrZone.cls : 'coral'}">${w.avgHeartRate || '--'}</div></div>
+            <div class="subcard" style="text-align:center"><div class="kicker muted">Max HR</div><div class="title-sm coral">${w.maxHeartRate || '--'}</div></div>
+            <div class="subcard" style="text-align:center"><div class="kicker muted">SPM</div><div class="title-sm amber">${w.avgStrokeRate || '--'}</div></div>
+            <div class="subcard" style="text-align:center"><div class="kicker muted">Drag</div><div class="title-sm ${w.dragFactor >= 115 && w.dragFactor <= 125 ? 'teal' : 'sky'}">${w.dragFactor || '--'}</div></div>
+          </div>
+
+          <div class="row-between muted" style="font-size:11px;padding:0 2px">
+            <span>Power: <b class="teal">${w.avgWatts}W</b> (${wPerKg} W/kg)</span>
+            <span>Efficiency: <b class="coral">${wPerBpm} W/BPM</b></span>
+            <span>Burn: <b class="amber">${calHr} cal/hr</b></span>
+          </div>
+
+          ${splitsTableHtml}
+
+          <div class="subcard">
+            <div class="kicker teal">PACING & HEART-RATE ANALYSIS</div>
+            <div style="font-size:12px;margin-top:3px;line-height:1.45">${escapeHtml(pacingNote)} ${hrZone ? `Overall effort sat in <b>${hrZone.label}</b>.` : ''}</div>
+          </div>
+
           <span class="kicker amber">MICRO-WINS</span>
-          ${analysis.microWins.map((m) => `
+          ${winsToShow.map((m) => `
             <div class="subcard">
               <div class="title-sm amber">${escapeHtml(m.badge)} • ${escapeHtml(m.title)}</div>
               <div class="muted" style="margin-top:2px">${escapeHtml(m.detail)}</div>
             </div>`).join('')}
+
           <div class="subcard">
             <div class="kicker sky">PLAN ADAPTATION & NEXT STEP</div>
             <div style="font-size:12px;font-weight:700;margin-top:3px">${escapeHtml(adaptation)}</div>
@@ -669,6 +740,7 @@ function renderModal() {
           <button class="btn full" id="m-close" type="button">Done</button>
         </div>
       </div>`;
+    if (splits.length >= 2) drawDebriefSplitsChart(splits);
     document.getElementById('m-close').onclick = closeModal;
   }
 
@@ -801,6 +873,68 @@ function renderModal() {
 
   const bg = document.getElementById('modal-bg');
   if (bg) bg.onclick = (e) => { if (e.target === bg) closeModal(); };
+}
+
+function drawDebriefSplitsChart(splits) {
+  const canvas = document.getElementById('debrief-splits-canvas');
+  if (!canvas || splits.length < 2) return;
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width, h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+  const pad = 16;
+  const stepX = (w - pad * 2) / (splits.length - 1);
+
+  // Pace series (faster = lower sec/500m -> plotted HIGHER)
+  const paces = splits.map((s) => s.paceSec500).filter((p) => p > 60);
+  if (paces.length >= 2) {
+    const minP = Math.min(...paces) - 4;
+    const maxP = Math.max(...paces) + 4;
+    const rangeP = Math.max(8, maxP - minP);
+    ctx.strokeStyle = '#14b8a6';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    splits.forEach((s, i) => {
+      const x = pad + i * stepX;
+      const y = pad + ((s.paceSec500 - minP) / rangeP) * (h - pad * 2);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+    splits.forEach((s, i) => {
+      const x = pad + i * stepX;
+      const y = pad + ((s.paceSec500 - minP) / rangeP) * (h - pad * 2);
+      ctx.fillStyle = '#14b8a6';
+      ctx.beginPath();
+      ctx.arc(x, y, 4, 0, Math.PI * 2);
+      ctx.fill();
+    });
+  }
+
+  // Heart rate series (higher bpm -> plotted HIGHER)
+  const hrs = splits.map((s) => s.heartRate).filter((v) => v > 50);
+  if (hrs.length >= 2) {
+    const minH = Math.min(...hrs) - 6;
+    const maxH = Math.max(...hrs) + 6;
+    const rangeH = Math.max(12, maxH - minH);
+    ctx.strokeStyle = '#fb7185';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    splits.forEach((s, i) => {
+      if (!s.heartRate) return;
+      const x = pad + i * stepX;
+      const y = h - pad - ((s.heartRate - minH) / rangeH) * (h - pad * 2);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+    splits.forEach((s, i) => {
+      if (!s.heartRate) return;
+      const x = pad + i * stepX;
+      const y = h - pad - ((s.heartRate - minH) / rangeH) * (h - pad * 2);
+      ctx.fillStyle = '#fb7185';
+      ctx.beginPath();
+      ctx.arc(x, y, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+    });
+  }
 }
 
 function closeModal() {
